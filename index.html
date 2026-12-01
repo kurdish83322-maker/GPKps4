@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PS4 System · Home</title>
+<style>
+:root{--a:#2a6df4;--b:#0a1a4a;--c:#6fb1ff;--txt:#f2f6ff;--dim:rgba(242,246,255,.62);--glass:rgba(255,255,255,.09);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[data-t="aurora"]{--a:#14b8a6;--b:#06222b;--c:#7cf7d4}
+[data-t="crimson"]{--a:#e11d48;--b:#2a0710;--c:#ff8aa3}
+[data-t="gold"]{--a:#d9a441;--b:#17120a;--c:#ffe29a}
+[data-t="violet"]{--a:#8b5cf6;--b:#150a33;--c:#c4b5fd}
+[data-t="sunset"]{--a:#f97316;--b:#2b0f05;--c:#ffd0a3}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;color:var(--txt);background:var(--b);transition:background .8s}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.app{position:relative;height:100%;display:flex;flex-direction:column;padding:22px clamp(16px,4vw,56px)}
+.status{display:flex;justify-content:flex-end;align-items:center;gap:14px;font-size:15px;color:var(--dim)}
+.status b{color:var(--txt);font-weight:600;font-size:18px}
+.av{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--c),var(--a))}
+.av:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+#vw,#sw{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.9);padding:20px}
+#vw[hidden],#sw[hidden]{display:none}
+#vi,#vv{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px #000;background:#000}
+#va{width:min(560px,100%)}
+#vt{max-width:min(720px,100%);max-height:100%;overflow:auto;white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.08);padding:18px;border-radius:12px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--txt)}
+#vx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px}
+#sw div{display:flex;gap:10px;width:min(560px,100%)}
+#sq{flex:1;min-width:0;font:inherit;font-size:18px;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:var(--glass);color:var(--txt);outline:none}
+#sq:focus{border-color:var(--c)}
+#sg{font-size:16px;padding:10px 22px;background:var(--a)}
+.fn{display:flex;gap:clamp(14px,3vw,34px);margin-top:18px;overflow-x:auto;padding:6px 4px;scrollbar-width:none}
+.fn button{background:none;border:0;color:var(--dim);display:grid;justify-items:center;gap:6px;font:inherit;font-size:13px;cursor:pointer;min-width:62px;transition:.25s}
+.fn svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fn button.on{color:var(--txt);transform:translateY(-2px)}
+.fn button.on svg{filter:drop-shadow(0 0 8px var(--c))}
+.fn button:focus-visible,.tile:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:8px}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.row{display:flex;align-items:flex-end;gap:14px;overflow-x:auto;padding:30px 6px 12px;scrollbar-width:none;scroll-behavior:smooth}
+.tile{flex:none;width:clamp(96px,15vw,150px);aspect-ratio:1;border-radius:14px;border:0;cursor:pointer;position:relative;overflow:hidden;color:#fff;font:inherit;text-align:left;padding:0;opacity:.78;transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .3s;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.tile.on{width:clamp(150px,26vw,250px);opacity:1;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 38px var(--a),0 20px 40px rgba(0,0,0,.5)}
+.tile i{position:absolute;inset:0;background:var(--g)}
+.tile i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.35),transparent 45%),linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.tile span{position:absolute;left:10px;bottom:8px;right:8px;font-weight:700;font-size:clamp(11px,1.4vw,15px);line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.info{padding:6px 8px 0;min-height:128px}
+.info h1{font-size:clamp(26px,4.4vw,46px);font-weight:300;letter-spacing:-.01em}
+.info p{color:var(--dim);margin-top:6px;max-width:52ch;line-height:1.5}
+.cta{margin-top:14px;display:inline-flex;gap:10px}
+.cta button{font:inherit;border:0;border-radius:999px;padding:10px 24px;cursor:pointer;color:#fff;background:var(--a);box-shadow:0 6px 20px color-mix(in srgb,var(--a) 55%,transparent);transition:transform .2s}
+.cta button.g{background:var(--glass);box-shadow:none;backdrop-filter:blur(10px)}
+.cta button:active{transform:scale(.95)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.dots{display:flex;gap:10px;align-items:center}
+.dots button{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:var(--k)}
+.dots button.on{border-color:#fff;box-shadow:0 0 10px var(--k)}
+.hint{display:flex;gap:16px}
+.lb{font:inherit;font-size:14px;color:var(--txt);background:var(--glass);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;cursor:pointer;backdrop-filter:blur(10px)}
+.lb:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 125%,rgba(0,0,0,.6),transparent 60%),radial-gradient(ellipse at 50% -25%,rgba(255,255,255,.09),transparent 55%)}
+.app{z-index:1}
+.brand{margin-inline-end:auto;display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--c),var(--a));display:grid;place-items:center;box-shadow:0 0 18px var(--a)}
+.brand svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile em{position:absolute;top:10px;inset-inline-start:10px;width:30px;height:30px;border-radius:9px;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:1}
+.tile em svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fn button.on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.info{background:linear-gradient(90deg,rgba(255,255,255,.07),transparent);border-radius:16px;padding:14px 16px 16px;margin-top:6px}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] .info h1{font-weight:400}
+@media (max-width:560px){.hint{display:none}.status span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.row{scroll-behavior:auto}}
+</style>
+</head>
+<body data-t="blue">
+<canvas id="bg"></canvas>
+<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="fav" accept="image/*" hidden><input type="file" id="files" multiple hidden>
+<div id="vw" hidden><img id="vi" alt="" hidden><video id="vv" controls playsinline hidden></video><audio id="va" controls hidden></audio><pre id="vt" hidden></pre><button class="lb" id="vx">Close</button></div>
+<div id="sw" hidden><div><input id="sq" type="search" placeholder="Search YouTube" enterkeyhint="search"><button class="lb" id="sg">Search</button></div></div>
+<div class="app">
+  <div class="status"><div class="brand"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg></i>GPK BOX</div><button class="lb" id="lang" aria-label="Language">کوردی</button><span id="pad" title="Controller connected" hidden>🎮</span><span id="date"></span><b id="clock"></b><button class="av" id="av" aria-label="Profile photo" title="Profile photo"></button></div>
+  <nav class="fn" id="fn"></nav>
+  <main class="stage">
+    <div class="row" id="row" role="listbox" aria-label="Games and apps"></div>
+    <div class="info"><h1 id="t"></h1><p id="d"></p><div class="cta"><button id="go">Start</button><button class="g" id="opt">Options</button><button class="g" id="wp" hidden>Set background</button></div></div>
+  </main>
+  <footer class="foot">
+    <div class="dots" id="dots"><span id="themeL">Theme</span></div>
+    <div class="hint"><span id="h1">◀ ▶ Browse</span><span id="h2">▲ ▼ Menu</span><span id="h3">Enter Start</span><span id="h4">B Back</span></div>
+  </footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const ico={
+Notifications:'<path d="M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5zM10 20h4"/>',
+Friends:'<circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.5M18 19a5 5 0 0 0-2.5-4.3"/>',
+Party:'<path d="M4 6h16v9H10l-4 4v-4H4z"/>',
+Library:'<rect x="4" y="5" width="5" height="14" rx="1"/><rect x="11" y="5" width="5" height="14" rx="1"/><path d="M18 7l2 .5-2.5 11.5"/>',
+Store:'<path d="M5 8h14l-1 11H6zM9 8a3 3 0 0 1 6 0"/>',
+"GPK BOX":'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3M10 9.5v3l3-1.5z"/>',
+Files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+Photos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 3 3-3 4 4"/>',
+YouTube:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+Settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const G=(a,b)=>`linear-gradient(145deg,${a},${b})`;
+const data={
+"GPK BOX":[["GPK BOX SMART TV","Live IPTV","Watch live channels, Kurdish TV and playlists.",G("#00c2ff","#06224a"),"https://gpkboxsmarttv.vercel.app/"],["Playlists","Add M3U","Open the player's settings to add your M3U link or file.",G("#7c3aed","#1e1b4b"),"https://gpkboxsmarttv.vercel.app/"]],
+Library:[["Neon Drift","Racing","Chase the skyline at 300 km/h through rain-soaked city circuits.",G("#ff3d81","#2b0a63")],["Hollow Peak","Adventure","Climb a silent mountain and uncover what the snow buried.",G("#5ee0ff","#0b3b73")],["Iron Meridian","Action","Command a walking fortress across a broken continent.",G("#ffb347","#6b1d0a")],["Starlight FC","Sports","Build a squad and play the season under floodlights.",G("#3ddc84","#04402a")],["Echo Garden","Puzzle","Tend a living maze that rearranges with every sound.",G("#b69cff","#27145a")],["Deep Salvage","Survival","Dive, scavenge and surface before the oxygen runs out.",G("#2dd4bf","#022c3a")]],
+YouTube:[["Search","Find a video","Type what you want to watch.",G("#e11d48","#3b0010"),"#search"],["YouTube TV","Big screen mode","Watch with a controller or remote.",G("#ff0000","#5a0000"),"https://www.youtube.com/tv"],["Trending","Popular now","See what everyone is watching.",G("#ff6a3d","#7a0c0c"),"https://www.youtube.com/feed/trending"],["Music","Playlists","Mixes, albums and live sets.",G("#c4005a","#3b0030"),"https://music.youtube.com"],["Gaming","Live streams","Gameplay, reviews and live streams.",G("#7b2ff7","#2a0a5c"),"https://www.youtube.com/gaming"],["Subscriptions","Your channels","Latest from channels you follow.",G("#ff8a00","#7a1d00"),"https://www.youtube.com/feed/subscriptions"]],
+Files:[["Add files","From your device","Pick videos, music, photos or documents to open here.",G("#22d3ee","#0f172a"),"#addf"],["Open app link","Launch an app","Type an app link such as spotify: or whatsapp://",G("#f59e0b","#7c2d12"),"#app"]],
+Photos:[["Add photo","From your device","Pick pictures from your phone or computer.",G("#38bdf8","#1e1b4b"),"#add"]],
+Store:[["Summer Sale","Up to 70% off","Hundreds of games discounted this week.",G("#ffd166","#ef476f")],["Mega Pass","Subscription","Monthly catalog of games and online play.",G("#118ab2","#073b4c")],["New Releases","Just added","Fresh arrivals from studios around the world.",G("#9b5de5","#f15bb5")],["Demos","Free","Try before you buy, no card needed.",G("#06d6a0","#073b4c")]],
+Friends:[["Mika","Online · Neon Drift","Joined a lobby 5 min ago.",G("#4cc9f0","#4361ee")],["Jonas","Online · Hollow Peak","Chapter 7, no deaths.",G("#f72585","#7209b7")],["Aria","Away","Last seen 2 hours ago.",G("#8d99ae","#2b2d42")],["Leo","Offline","Last seen yesterday.",G("#6c757d","#212529")]],
+Party:[["Create Party","Voice chat","Invite friends and talk while you play.",G("#2a6df4","#0a1a4a")],["Join Party","Open","Mika's party has 2 free spots.",G("#14b8a6","#06222b")]],
+Messages:[],Notifications:[["Trophy earned","Silver","Reached level 20 in Neon Drift.",G("#c0c0c0","#4a4a4a")],["Update ready","System 12.0","Downloaded and ready to install.",G("#2a6df4","#0a1a4a")],["Friend request","Aria","Wants to add you as a friend.",G("#ff6b6b","#4a0d1d")]],
+Settings:[["Themes","Appearance","Pick an accent color from the dots below.",G("#3a86ff","#240046"),"#set:theme"],["Sound","Audio","Master volume, voice chat and speakers.",G("#ffbe0b","#fb5607"),"#set:sound"],["Language","English · کوردی","Switch between English and Kurdish Badini.",G("#06d6a0","#118ab2"),"#set:lang"],["Animation","Background","Turn the flowing waves on or off.",G("#a78bfa","#312e81"),"#set:anim"],["Wallpaper","Photos","Remove your custom background photo.",G("#f472b6","#4c0519"),"#set:wp"],["Reset","Defaults","Clear saved theme, language and photos.",G("#adb5bd","#343a40"),"#set:reset"]]};
+delete data.Messages;
+let lang="en";try{lang=localStorage.getItem("ps4l")||"en"}catch(e){}
+const ku={"Library":"کتێبخانە","Store":"فرۆشگەه","Friends":"هەڤال","Party":"گروپ","Notifications":"ئاگەهداری","Settings":"ڕێکخستن",
+"Neon Drift":"نیۆن دریفت","Hollow Peak":"هۆلۆ پیک","Iron Meridian":"ئایرن مێریدیان","Starlight FC":"ستارلایت FC","Echo Garden":"ئیکۆ گاردن","Deep Salvage":"دیپ سالڤەج",
+"Racing":"پێشبڕکێ","Adventure":"سەرهاتی","Action":"ئاکشن","Sports":"وەرزش","Puzzle":"مەتەل","Survival":"مانەوە",
+"Chase the skyline at 300 km/h through rain-soaked city circuits.":"د ناڤ شەقامێن باجێری یێن تەڕبووی ب باران دا ب خێرایا ٣٠٠ کم/کاتژمێر بازدە.",
+"Climb a silent mountain and uncover what the snow buried.":"سەرکەڤە چیایەکێ بێدەنگ و ئاشکەرا بکە کا بەفرێ چ ڤەشارتیە.",
+"Command a walking fortress across a broken continent.":"قەلایەکێ پێڤەچوو ب سەر کیشوەرەکێ ڕووخاندیدا ڕێڤەبەرە.",
+"Build a squad and play the season under floodlights.":"تیمەکێ ئاڤا بکە و وەرزێ ل ژێر ڕووناکیا ستادیۆمێ بلەیزە.",
+"Tend a living maze that rearranges with every sound.":"ڕێزەکێ زیندی بپارێزە یێ ب هەر دەنگەکی ڤە خۆ دگوهۆڕیت.",
+"Dive, scavenge and surface before the oxygen runs out.":"ڤەخەنە ژێر ئاڤێ، کۆمبکە و بەرێ ئۆکسجین خلاس ببیت بەرزە ببە.",
+"Summer Sale":"داشکاندنا هاڤینێ","Mega Pass":"مێگا پاس","New Releases":"دەرچوونێن نوی","Demos":"دیمۆ",
+"Up to 70% off":"تا ٪٧٠ داشکاندن","Subscription":"بەشداری","Just added":"تازە زێدەکری","Free":"بێبەرامبەر",
+"Hundreds of games discounted this week.":"سەدان یاری ڤێ هەفتیێ ب داشکاندن.",
+"Monthly catalog of games and online play.":"کاتالۆگەکێ هەیڤانە یێ یاریان و یاریکرنا ئۆنلاین.",
+"Fresh arrivals from studios around the world.":"تازەترین یاری ژ ستۆدیۆیێن جیهانێ.",
+"Try before you buy, no card needed.":"بەرێ کڕینێ تاقی بکە، پێدڤی ب کارتێ نینە.",
+"Mika":"میکا","Jonas":"یوناس","Aria":"ئاریا","Leo":"لێئۆ",
+"Online · Neon Drift":"ئۆنلاین · نیۆن دریفت","Online · Hollow Peak":"ئۆنلاین · هۆلۆ پیک","Away":"دویر","Offline":"ئۆفلاین",
+"Joined a lobby 5 min ago.":"٥ خولەک بەرێ چووە لۆبیەکێ.","Chapter 7, no deaths.":"بەشێ ٧، بێ مرن.",
+"Last seen 2 hours ago.":"دوماهیک جار ٢ کاتژمێر بەرێ دیتی.","Last seen yesterday.":"دوماهیک جار دوینێ دیتی.",
+"Create Party":"گروپەکێ دروست بکە","Join Party":"بەشداریا گروپێ بکە","Voice chat":"گفتوگۆیا دەنگی","Open":"ڤەکری",
+"Invite friends and talk while you play.":"هەڤالان بانگ بکە و د دەمێ یاریێ دا قسە بکە.",
+"Mika's party has 2 free spots.":"ل گروپا میکا ٢ جهێن چۆل هەنە.",
+"Trophy earned":"خەلاتەک وەرگیرا","Update ready":"نوکرن ئامادەیە","Friend request":"داخوازیا هەڤالیێ","Silver":"زیڤی","System 12.0":"سیستەم ١٢.٠",
+"Reached level 20 in Neon Drift.":"گەهشتە ئاستێ ٢٠ د نیۆن دریفت دا.",
+"Downloaded and ready to install.":"دابەزی و ئامادەیە بۆ دامەزراندن.",
+"Wants to add you as a friend.":"دڤێت تە ب هەڤال زێدە بکەت.",
+"Themes":"تیم","Sound":"دەنگ","Network":"تۆڕ","Storage":"هەلگرتن",
+"Appearance":"ڕووکار","Audio":"دەنگ","Online":"ئۆنلاین","412 GB free":"٤١٢ گگابایت چۆل",
+"Pick an accent color from the dots below.":"ژ خالێن ل خوارێ ڕەنگەکی هەلبژێرە.",
+"Master volume, voice chat and speakers.":"دەنگێ گشتی، گفتوگۆیا دەنگی و بلندگۆ.",
+"Wi-Fi connected · NAT type 2.":"وای-فای گرێدایە · جۆرێ NAT ٢.",
+"Manage games, captures and saved data.":"یاری، وێنەگرتن و داتایێن پاشکەفتی بەڕێڤە ببە.",
+"Start":"دەستپێبکە","Starting…":"دەستپێدکەت…","Options":"هەلبژارتن","Theme":"ڕەنگ",
+"◀ ▶ Browse":"◀ ▶ گەڕان","▲ ▼ Menu":"▲ ▼ مینیو","Enter Start":"Enter دەستپێکرن"};
+Object.assign(ku,{"YouTube":"یوتیوب","YouTube TV":"یوتیوب تی‌ڤی","Big screen mode":"شاشەیا مەزن","Watch with a controller or remote.":"ب دەستکێ یان ڕیموتێ تەماشە بکە.","Trending":"باو","Popular now":"یێ هەرە دیار","See what everyone is watching.":"ببینە خەلک چ تەماشە دکەت.","Music":"میوزیک","Playlists":"لیستێن لێدانێ","Mixes, albums and live sets.":"میکس، ئەلبوم و کۆنسێرتێن ڕاستەوخۆ.","Gaming":"یاری","Live streams":"ڕاستەوخۆ","Gameplay, reviews and live streams.":"یاریکرن، هەلسەنگاندن و ڕاستەوخۆ.","Subscriptions":"بەشداربوون","Your channels":"کەناڵێن من","Latest from channels you follow.":"نوی ژ کەناڵێن تە.","B Back":"B ڤەگەڕ"});
+const T=s=>lang=="ku"&&ku[s]||s;
+const KD=["ئێکشەمب","دووشەمب","سێشەمب","چارشەمب","پێنجشەمب","ئینی","شەمبی"],KM=["کانوونا دووێ","شوبات","ئازار","نیسان","ئایار","حوزەیران","تەمموز","ئاب","ئەیلوول","تشرینا ئێکێ","تشرینا دووێ","کانوونا ئێکێ"];
+const DG=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function setLang(l){lang=l;try{localStorage.setItem("ps4l",l)}catch(e){}
+ const k=l=="ku",h=document.documentElement;h.lang=k?"ku":"en";h.dir=k?"rtl":"ltr";
+ $("#lang").textContent=k?"English":"کوردی";
+ $("#themeL").textContent=T("Theme");$("#go").textContent=T("Start");$("#opt").textContent=T("Options");
+ $("#h1").textContent=T("◀ ▶ Browse");$("#h2").textContent=T("▲ ▼ Menu");$("#h3").textContent=T("Enter Start");$("#h4").textContent=T("B Back");$("#wp").textContent=T("Set background");$("#sg").textContent=T("Search");$("#vx").textContent=T("Close");$("#sq").placeholder=T("Search YouTube");
+ draw();tick()}
+const cats=Object.keys(data);let ci=0,ti=0;
+const fn=$("#fn"),row=$("#row");
+cats.forEach((c,i)=>{const b=document.createElement("button");b.innerHTML=`<svg viewBox="0 0 24 24">${ico[c]}</svg>${c}`;b.onclick=()=>{ci=i;ti=0;draw()};fn.append(b)});
+function draw(){
+ [...fn.children].forEach((b,i)=>{b.classList.toggle("on",i==ci);b.lastChild.textContent=T(cats[i])});fn.children[ci].scrollIntoView({inline:"center",block:"nearest"});
+ row.innerHTML="";
+ data[cats[ci]].forEach((g,i)=>{const t=document.createElement("button");t.className="tile"+(i==ti?" on":"");t.setAttribute("role","option");t.innerHTML=`<i style="--g:${g[3]}"></i>${g[5]?"":`<em><svg viewBox="0 0 24 24">${ico[cats[ci]]}</svg></em>`}<span>${T(g[0])}</span>`;t.onclick=()=>{if(ti==i)$("#go").click();else{ti=i;draw()}};row.append(t)});
+ const g=data[cats[ci]][ti];$("#t").textContent=T(g[0]);$("#d").textContent=T(g[1])+" — "+T(g[2]);$("#wp").hidden=g[4]!="#photo";if((g[4]||"").startsWith("#set:")){const s=state(g[4].slice(5));if(s)$("#d").textContent+=" · "+T(s)}tickSnd();if(!$("#vw").hidden){if(g[5]){showV("i");$("#vi").src=g[5]}else if(g[6])openFile(g);else $("#vw").hidden=true}
+ const on=row.children[ti];on&&on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}
+document.addEventListener("keydown",e=>{if(e.target.tagName=="INPUT")return;const n=data[cats[ci]].length,r=lang=="ku"?-1:1,mv=d=>Math.min(n-1,Math.max(0,ti+d));
+ if(e.key=="ArrowRight")ti=mv(r);else if(e.key=="ArrowLeft")ti=mv(-r);
+ else if(e.key=="ArrowDown"){ci=Math.min(cats.length-1,ci+1);ti=0}else if(e.key=="ArrowUp"){ci=Math.max(0,ci-1);ti=0}
+ else if(e.key=="Enter"||e.key==" "){e.preventDefault();$("#go").click();return}else return;e.preventDefault();draw()});
+$("#go").onclick=()=>{const b=$("#go"),g=data[cats[ci]][ti];if(g[4])act(g);if(!(g[4]||"").startsWith("#set:")){b.textContent=T("Starting…");setTimeout(()=>b.textContent=T("Start"),1200)}};
+$("#lang").onclick=()=>setLang(lang=="ku"?"en":"ku");
+$("#opt").onclick=()=>{const k=Object.keys(th);setTheme(k[(k.indexOf(document.body.dataset.t)+1)%k.length])};
+// themes
+const th={blue:"#2a6df4",aurora:"#14b8a6",crimson:"#e11d48",gold:"#d9a441",violet:"#8b5cf6",sunset:"#f97316"};
+Object.entries(th).forEach(([k,v])=>{const b=document.createElement("button");b.style.setProperty("--k",v);b.title=k;b.setAttribute("aria-label",k+" theme");b.onclick=()=>setTheme(k);$("#dots").append(b)});
+function setTheme(k){document.body.dataset.t=k;[...$("#dots").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",b.title==k));try{localStorage.setItem("ps4t",k)}catch(e){}}
+try{setTheme(localStorage.getItem("ps4t")||"blue")}catch(e){setTheme("blue")}
+// clock
+function tick(){const d=new Date();
+ if(lang=="ku"){const p=n=>String(n).padStart(2,"0");$("#clock").textContent=DG(p(d.getHours())+":"+p(d.getMinutes()));$("#date").textContent=KD[d.getDay()]+" "+DG(d.getDate())+" "+KM[d.getMonth()];return}
+ $("#clock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("#date").textContent=d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})}
+tick();setInterval(tick,10000);
+// flowing wave background
+const cv=$("#bg"),x=cv.getContext("2d");let W,H,t=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function wave(){
+ const cs=getComputedStyle(document.body),A=cs.getPropertyValue("--a").trim(),B=cs.getPropertyValue("--b").trim(),C=cs.getPropertyValue("--c").trim();
+ const g=x.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,A);g.addColorStop(.55,B);g.addColorStop(1,"#000");
+ x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(wp&&wp.complete&&wp.width){const s=Math.max(W/wp.width,H/wp.height);x.globalAlpha=.5;x.drawImage(wp,(W-wp.width*s)/2,(H-wp.height*s)/2,wp.width*s,wp.height*s);x.globalAlpha=1}
+ for(let i=0;i<5;i++){
+  x.beginPath();x.moveTo(0,H);
+  for(let px=0;px<=W;px+=14){const y=H*(.55+i*.07)+Math.sin(px*.0035+t*(.6+i*.15)+i*2)*38+Math.sin(px*.008-t*.5+i)*16;x.lineTo(px,y)}
+  x.lineTo(W,H);x.closePath();
+  x.fillStyle=i%2?C:A;x.globalAlpha=.07+i*.015;x.fill();
+ }
+ x.globalAlpha=1;t+=(rm||!anim)?0:.012;requestAnimationFrame(wave)}
+// device files
+let smode="yt";
+const showV=k=>["i","v","a","t"].forEach(x=>{$("#v"+x).hidden=x!=k});
+async function openFile(g){const f=g[6],t=f.type||"",n=f.name.toLowerCase(),url=g[7]||(g[7]=URL.createObjectURL(f));
+ if(t.startsWith("image/")){showV("i");$("#vi").src=url}
+ else if(t.startsWith("video/")||/\.(mp4|m4v|webm|mov|ogv)$/.test(n)){showV("v");$("#vv").src=url;$("#vv").play().catch(()=>{})}
+ else if(t.startsWith("audio/")||/\.(mp3|m4a|wav|ogg|aac|flac)$/.test(n)){showV("a");$("#va").src=url;$("#va").play().catch(()=>{})}
+ else if(t.startsWith("text/")||/\.(txt|md|json|csv|log|srt|vtt|m3u8?|xml|html?|js|css)$/.test(n)){showV("t");$("#vt").textContent=(await f.text()).slice(0,200000)}
+ else{showV("t");$("#vt").textContent=f.name+"\n"+(f.size/1048576).toFixed(1)+" MB · "+(t||"?")+"\n\n"+T("This file type can't be opened inside the page.")}
+ $("#vw").hidden=false}
+$("#vv").onerror=$("#va").onerror=()=>{showV("t");$("#vt").textContent=T("This file can't be played here.")};
+new MutationObserver(()=>{if($("#vw").hidden){$("#vv").pause();$("#va").pause()}}).observe($("#vw"),{attributes:true,attributeFilter:["hidden"]});
+$("#files").onchange=e=>{[...e.target.files].forEach(f=>{const t=f.type||"",k=t.startsWith("video")?["Video",G("#7c3aed","#1e1b4b")]:t.startsWith("audio")?["Music",G("#ec4899","#500724")]:t.startsWith("image")?["Photo",G("#38bdf8","#1e1b4b")]:["File",G("#64748b","#0f172a")];data.Files.push([f.name,T(k[0])+" · "+(f.size/1048576).toFixed(1)+" MB","Press Start to open it here.",k[1],"#file",null,f])});ci=cats.indexOf("Files");ti=data.Files.length-1;draw();e.target.value=""};
+Object.assign(ku,{"Files":"فایل","File":"فایل","Video":"ڤیدیۆ","Add files":"فایلان زێدە بکە","Pick videos, music, photos or documents to open here.":"ڤیدیۆ، میوزیک، وێنە یان دۆکۆمێنت هەلبژێرە دا ل ڤێرە ڤەبن.","Open app link":"لینکێ ئەپی ڤەبکە","Launch an app":"ئەپەکێ دەستپێبکە","Type an app link such as spotify: or whatsapp://":"لینکێ ئەپی بنڤیسە وەک spotify: یان whatsapp://","App link":"لینکێ ئەپی","Press Start to open it here.":"دەستپێبکە دا ل ڤێرە ڤەبیت.","This file type can't be opened inside the page.":"ڤی جۆرێ فایلی ناهێتە ڤەکرن د ناڤ پەرەیێ دا.","This file can't be played here.":"ڤی فایلی ل ڤێرە ناهێتە لێدان."});
+// photos, search and YouTube links
+let wp=null;
+const link=u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove()};
+function act(g){const u=g[4];if(u=="#add")$("#file").click();else if(u=="#addf")$("#files").click();else if(u=="#file")openFile(g);else if(u=="#app"){smode="app";$("#sq").placeholder=T("App link");$("#sw").hidden=false;$("#sq").focus()}else if(u=="#photo"){showV("i");$("#vi").src=g[5];$("#vw").hidden=false}else if(u=="#search"){smode="yt";$("#sq").placeholder=T("Search YouTube");$("#sw").hidden=false;$("#sq").focus()}else if(u.startsWith("#set:"))setting(u.slice(5));else link(u)}
+function doSearch(){const q=$("#sq").value.trim();if(!q)return;link(smode=="app"?(/^[a-z][a-z0-9+.-]*:/i.test(q)?q:"https://"+q):"https://www.youtube.com/results?search_query="+encodeURIComponent(q));$("#sw").hidden=true}
+$("#sg").onclick=doSearch;$("#sq").onkeydown=e=>{if(e.key=="Enter")doSearch()};
+$("#vx").onclick=()=>{$("#vw").hidden=true};
+$("#vw").onclick=e=>{if(e.target.id=="vw")$("#vw").hidden=true};
+$("#sw").onclick=e=>{if(e.target.id=="sw")$("#sw").hidden=true};
+const shrink=(f,m,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
+function setWp(u,save){wp=new Image();wp.src=u;if(save)try{localStorage.setItem("ps4wp",u)}catch(e){}}
+function setAv(u,save){$("#av").style.background="url('"+u+"') center/cover";if(save)try{localStorage.setItem("ps4av",u)}catch(e){}}
+$("#file").onchange=e=>{[...e.target.files].forEach(f=>{if(!f.type.startsWith("image/"))return;shrink(f,1200,u=>{data.Photos.push([f.name.replace(/\.[^.]+$/,""),"Photo","Press Start to view full screen.","url('"+u+"') center/cover","#photo",u]);ci=cats.indexOf("Photos");ti=data.Photos.length-1;draw()})});e.target.value=""};
+$("#av").onclick=()=>$("#fav").click();
+$("#fav").onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith("image/"))shrink(f,200,u=>setAv(u,true));e.target.value=""};
+$("#wp").onclick=()=>{const g=data[cats[ci]][ti];if(g[5])setWp(g[5],true)};
+Object.assign(ku,{"Photos":"وێنە","Add photo":"وێنەیەکێ زێدە بکە","From your device":"ژ ئامیرێ تە","Pick pictures from your phone or computer.":"وێنە ژ مۆبایل یان کۆمپیوتەرێ خۆ هەلبژێرە.","Photo":"وێنە","Press Start to view full screen.":"دەستپێبکە دا وێنە ب شاشەیا تەمام ببینی.","Set background":"وەک پاشبنەما دابنێ","Search":"گەڕان","Find a video":"ڤیدیۆیەکێ بدۆزە","Type what you want to watch.":"بنڤیسە تە چ دڤێت تەماشە بکەی.","Search YouTube":"د یوتیوبێ دا بگەڕێ","Close":"داخستن"});
+try{const w=localStorage.getItem("ps4wp");if(w)setWp(w);const a=localStorage.getItem("ps4av");if(a)setAv(a)}catch(e){}
+// settings
+let snd=true,anim=true,AC,lk="";
+function tickSnd(){const k=ci+":"+ti;if(k==lk)return;lk=k;if(!snd)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.frequency.value=520+ti*30;v.gain.value=.04;o.connect(v);v.connect(AC.destination);o.start();v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.09);o.stop(AC.currentTime+.1)}catch(e){}}
+function state(k){return({theme:{blue:"Blue",aurora:"Aurora",crimson:"Crimson",gold:"Gold",violet:"Violet",sunset:"Sunset"}[document.body.dataset.t],sound:snd?"On":"Off",anim:anim?"On":"Off",lang:lang=="ku"?"کوردی":"English",wp:wp?"Custom":"Default"})[k]||""}
+function setting(k){
+ if(k=="theme")$("#opt").click();else if(k=="sound")snd=!snd;else if(k=="lang")$("#lang").click();else if(k=="anim")anim=!anim;
+ else if(k=="wp"){wp=null;try{localStorage.removeItem("ps4wp")}catch(e){}}
+ else if(k=="reset"){try{localStorage.clear()}catch(e){}wp=null;snd=anim=true;$("#av").style.background="";setTheme("blue");if(lang=="ku")setLang("en")}
+ try{localStorage.setItem("ps4s",JSON.stringify({snd,anim}))}catch(e){}
+ draw()}
+try{const s=JSON.parse(localStorage.getItem("ps4s")||"{}");if(s.snd===false)snd=false;if(s.anim===false)anim=false}catch(e){}
+Object.assign(ku,{"Language":"زمان","Switch between English and Kurdish Badini.":"ل نێڤبەرا ئینگلیزی و کوردی بادینی بگوهۆڕە.","Animation":"جوولە","Background":"پاشبنەما","Turn the flowing waves on or off.":"شەپۆلێن بزاڤێ چالاک یان ناچالاک بکە.","Wallpaper":"وێنەیێ پاشبنەمایێ","Remove your custom background photo.":"وێنەیێ پاشبنەمایێ یێ تایبەت لابە.","Reset":"ڤەگەڕاندن","Defaults":"ڕێکخستنێن ئەسڵی","Clear saved theme, language and photos.":"ڕەنگ، زمان و وێنێن پاشکەڤتی ژێببە.","On":"چالاک","Off":"ناچالاک","Custom":"تایبەت","Default":"ئەسڵی","Blue":"شین","Aurora":"ئاڤرۆرا","Crimson":"سۆر","Gold":"زێڕین","Violet":"مۆر","Sunset":"ئاڤابوون","Menu sounds when you move around.":"دەنگێن مینیوێ دەمێ تو دگەڕی.","Tap to switch to the next color theme.":"بکلیک بکە دا ڕەنگێ دیتر بیت.","Live IPTV":"تیڤییا ڕاستەوخۆ","Watch live channels, Kurdish TV and playlists.":"کەناڵێن ڕاستەوخۆ، تیڤییێن کوردی و لیستان تەماشە بکە.","Add M3U":"M3U زێدە بکە","Open the player's settings to add your M3U link or file.":"ڕێکخستنێن لێدەرێ ڤەبکە دا لینک یان فایلێ M3U زێدە بکەی."});
+// remote / TV keys
+document.addEventListener("keydown",e=>{const k=e.key,c=e.keyCode;if(e.target.tagName=="INPUT"&&k!="Escape")return;const go=d=>{ci=(ci+d+cats.length)%cats.length;ti=0;draw()};
+ if(k=="Escape"||k=="Backspace"||k=="GoBack"||k=="BrowserBack"||c==10009||c==461){e.preventDefault();if(!$("#vw").hidden||!$("#sw").hidden){$("#vw").hidden=true;$("#sw").hidden=true}else{ci=cats.indexOf("GPK BOX");ti=0;draw()}}
+ else if(k=="PageDown"||k=="MediaTrackNext"||k=="ChannelUp"||k=="]")go(1);
+ else if(k=="PageUp"||k=="MediaTrackPrevious"||k=="ChannelDown"||k=="[")go(-1);
+ else if(k=="MediaPlay"||k=="MediaPlayPause")$("#go").click();
+ else if(k=="ContextMenu"||k=="Info"||k=="o"){e.preventDefault();$("#opt").click()}
+ else if(k=="l")$("#lang").click()});
+// gamepad (PS4, Xbox, any standard controller)
+const pt={},send=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
+addEventListener("gamepadconnected",()=>{$("#pad").hidden=false});
+addEventListener("gamepaddisconnected",()=>{$("#pad").hidden=true});
+function poll(){
+ const gp=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean);
+ if(gp){const n=performance.now(),b=i=>gp.buttons[i]&&gp.buttons[i].pressed,a=gp.axes;
+  const s={ArrowLeft:b(14)||a[0]<-.6,ArrowRight:b(15)||a[0]>.6,ArrowUp:b(12)||a[1]<-.6,ArrowDown:b(13)||a[1]>.6,Enter:b(0),Escape:b(1),PageUp:b(4),PageDown:b(5),o:b(3),l:b(8)};
+  for(const k in s){if(s[k]){if(!(k in pt)){send(k);pt[k]=n+(k.startsWith("Arrow")?380:1e9)}else if(n>pt[k]){send(k);pt[k]=n+120}}else delete pt[k]}}
+ requestAnimationFrame(poll)}
+poll();
+wave();setLang(lang);
+</script>
+</body>
+</html>
